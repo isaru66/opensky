@@ -1,5 +1,6 @@
 const names = {
   chatgpt: "ChatGPT",
+  copilot: "GitHub Copilot",
   api: "OpenAI",
   gemini: "Google Gemini",
   routerlive: "OpenRouter",
@@ -12,6 +13,8 @@ const names = {
   minicpm: "Local live",
 };
 const descriptions = {
+  copilot:
+    "Sign in with Copilot CLI, then refresh. GitHub Copilot receives prompts and screenshots. Voice uses local Whisper.",
   chatgpt:
     "Uses your Codex sign-in and ChatGPT plan limits. Selected screen images and voice clips go to ChatGPT.",
   api: "OpenAI bills Realtime separately from ChatGPT. While listening, audio streams to OpenAI along with selected screen images.",
@@ -50,13 +53,15 @@ const modelId = () =>
 const chatWhisper = () => selected() === "chatgpt" && $("localVoice").checked;
 const usesWhisper = () =>
   chatWhisper() ||
-  ["studio", "ollama", "vercel", "deepseek", "custom"].includes(selected());
+  ["studio", "ollama", "vercel", "deepseek", "custom", "copilot"].includes(
+    selected(),
+  );
 const languageEntry = () =>
   prefs.languages.find(({ id }) => id === $("language").value);
 const speechBlocked = () => usesWhisper() && languageEntry()?.whisper === false;
 const canSpeak = () =>
   !speechBlocked() &&
-  (chatWhisper()
+  (chatWhisper() || selected() === "copilot"
     ? localSpeech && choices.some((m) => m.id === modelId())
     : choices.some((m) => m.id === modelId() && m.audio) ||
       selected() === "api" ||
@@ -142,6 +147,7 @@ function buttons() {
     (!choices.length &&
       [
         "chatgpt",
+        "copilot",
         "openrouter",
         "vercel",
         "deepseek",
@@ -404,7 +410,7 @@ async function loadProvider(login = false, detect = false, refresh = false) {
     );
     return;
   }
-  if (id === "vercel" || id === "deepseek" || id === "custom") {
+  if (["vercel", "deepseek", "custom", "copilot"].includes(id)) {
     $("localState").textContent = tr("Checking local Whisper…");
     // A refresh keeps the menu, so an overlapping refresh still sees the pick.
     if (!refresh) {
@@ -414,7 +420,16 @@ async function loadProvider(login = false, detect = false, refresh = false) {
           new Option(tr("Loading vision models…"), ""),
         );
     }
-    const result = await sky.invoke("gatewayModels", id);
+    let result;
+    try {
+      result = await sky.invoke("gatewayModels", id);
+    } catch (error) {
+      if (ticket !== generation) return;
+      populate([]);
+      $("localState").textContent = "";
+      warning(tr(message(error)));
+      return;
+    }
     if (ticket !== generation) return;
     localSpeech = result.speech;
     $("localState").textContent = localSpeech
@@ -422,6 +437,10 @@ async function loadProvider(login = false, detect = false, refresh = false) {
       : tr("Text only · Start Whisper to use voice");
     if (id === "custom") {
       refreshVoice();
+      return;
+    }
+    if (id === "copilot") {
+      populate(result.models, false, (refresh && modelId()) || undefined);
       return;
     }
     // DeepSeek lists models only with a key, so a new user sees the default.

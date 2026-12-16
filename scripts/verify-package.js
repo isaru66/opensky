@@ -39,7 +39,11 @@ module.exports = async ({
   );
   if (buildTool)
     throw Error("Unexpected build dependency in app: " + buildTool);
+  if (entries.some((file) => file.includes("/@microsoft/copilot-sdk-")))
+    throw Error("Unexpected bundled Copilot CLI.");
   for (const file of [
+    "/app/copilot.js",
+    "/node_modules/@microsoft/copilot-sdk/dist/cjs/index.js",
     "/app/bar-bounds.js",
     "/app/gateway-url.js",
     "/app/chat-stream.js",

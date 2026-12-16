@@ -60,6 +60,7 @@ const defaults = {
   studio: "",
   minicpm: "MiniCPM-o 4.5",
   chatgpt: "",
+  copilot: "",
 };
 
 // Keep an explicit choice, including a subscription or local model, across launches.

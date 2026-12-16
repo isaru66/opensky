@@ -51,6 +51,7 @@ const { Vercel, CustomGateway, gatewayModels } = require("./vercel");
 const { DeepSeek, deepseekModels } = require("./deepseek");
 const { ready, discover, localSetup } = require("./local-services");
 const { Subscription, Server } = require("./codex");
+const { Copilot, copilotModels } = require("./copilot");
 const { OpenRouter, catalog } = require("./openrouter");
 const {
   takeProviderEnvironment,
@@ -358,7 +359,7 @@ setupHandler("gatewayModels", async (_, id) => {
       deepseekModels(readKey("deepseek", config, safeStorage, providerEnv)),
   }[id];
   const [models, speech] = await Promise.all([
-    list ? list().catch(() => []) : [],
+    id === "copilot" ? copilotModels() : list ? list().catch(() => []) : [],
     ready("whisper").then(
       () => true,
       () => false,
@@ -928,6 +929,7 @@ function connect() {
     );
   const Client = {
     chatgpt: Subscription,
+    copilot: Copilot,
     api: Live,
     gemini: Gemini,
     routerlive: Gemini,
@@ -1070,7 +1072,7 @@ ipcMain.handle("voice", async (_, automatic = false) => {
   if (waylandOnly) throw Error(tr(localOnlyMessage));
   const requested = epoch;
   if (
-    (["studio", "ollama", "vercel", "deepseek", "custom"].includes(
+    (["studio", "ollama", "vercel", "deepseek", "custom", "copilot"].includes(
       provider(),
     ) ||
       (provider() === "chatgpt" && config.localVoice)) &&

@@ -33,6 +33,9 @@
     "files": [
       "app/**",
       "assets/**",
+      "!node_modules/@microsoft/copilot-sdk-*/**",
+      "!node_modules/@microsoft/copilot-sdk/node_modules/koffi/**",
+      "!node_modules/@microsoft/copilot-sdk/node_modules/@koromix/**",
       "!node_modules/@tesseract.js-data/eng/4.0.0/**"
     ],
     "npmRebuild": false,
@@ -126,6 +129,7 @@
     "prettier": "^3.10.3"
   },
   "dependencies": {
+    "@microsoft/copilot-sdk": "2.0.14",
     "@tesseract.js-data/eng": "1.0.0",
     "electron-updater": "6.8.11",
     "koffi": "^3.5.0",

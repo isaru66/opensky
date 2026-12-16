@@ -53,6 +53,12 @@ Allow microphone access and try “scroll down” in a test window. With Ollama 
 
 Whisper can mishear you. A spoken command can click or type as soon as it’s recognized. Stay at the keyboard and use **Stop** to end listening.
 
+### Using Whisper with GitHub Copilot
+
+In a [source build](../README.md#build-from-source), select **GitHub Copilot** in **Settings → Connection** after signing in with Copilot CLI. Click **Refresh** after starting Whisper. **Whisper ready** enables voice without a separate audio model. Exact local commands can skip Copilot; other requests send the transcript and screen, never the microphone audio. If Whisper stops, use text until you restart Whisper and refresh.
+
+To check the connection with your account, use a desktop with only sample data visible. Ask “Place a label saying Demo over the center of the screen,” then ask what is visible on screen. Try a screen question by voice and press **Stop** during a request. Confirm listening stops and no further actions run. These requests count toward your Copilot allowance.
+
 ### Using Whisper with a ChatGPT subscription
 
 Sign in through Codex and choose a vision model. With local Whisper enabled, it doesn’t need native audio support. You don’t need Ollama or a local vision model. Save your changes, start listening and try “scroll down”, “a little more” or “new tab”. These commands run locally without sending a screenshot. Try “what does this error mean?” and ChatGPT receives the transcript and screen image. Your usual plan limits apply.

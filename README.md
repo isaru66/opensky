@@ -57,6 +57,7 @@ For voice control or questions about your screen, open **Settings → Connection
 | --- | --- |
 | Control your desktop offline | Run a vision model in [Ollama or MonstarX Studio](docs/local.md) and add [Whisper](docs/local.md#add-voice-with-whisper) for voice. |
 | Use your ChatGPT subscription | [Sign in through Codex](docs/fast-voice.md#i-have-a-chatgpt-subscription-and-want-quick-commands). You can keep microphone audio local with Whisper. |
+| Use GitHub Copilot | [Build from source](#build-from-source), sign in to Copilot CLI and select **GitHub Copilot** in Connection. |
 | Ask questions as the screen changes | Choose [Gemini Live](docs/fast-voice.md#i-want-it-to-follow-my-screen-as-i-talk) for live microphone and screen sharing. |
 | Connect your own model server | Choose [OpenAI-compatible API](SECURITY.md#custom-gateways) and enter a model that supports images and tool calls. |
 
@@ -228,6 +229,7 @@ In Opensky 0.7.0, open **Settings → Connection → Help me choose** for a reco
 
 | In Settings → Connection | How it works | What you need |
 | --- | --- | --- |
+| GitHub Copilot · [source build](#build-from-source) | Uses the Copilot SDK to send text and screenshots on demand. Desktop actions follow Opensky’s review settings. Copilot plan limits apply. | A signed-in [GitHub Copilot CLI](https://docs.github.com/en/copilot/how-tos/set-up/install-copilot-cli), a model with vision and tool support, and optional [local Whisper](docs/local.md#add-voice-with-whisper) for voice. |
 | ChatGPT subscription · Codex | Sends a voice clip and screenshot after you pause. With [local Whisper](docs/local.md#using-whisper-with-a-chatgpt-subscription), simple navigation runs on your computer and other requests send text and a screenshot. | [Codex CLI](https://developers.openai.com/codex/cli/) signed in with ChatGPT. Choose a **Voice** model or enable **Use local Whisper for voice** in Opensky 0.7.0. |
 | Gemini Live · Google AI Studio | Streams audio and screen updates. Defaults to `gemini-4-live`. | [Google Gemini API key](https://aistudio.google.com/apikey) |
 | Gemini Live · OpenRouter | Streams to `google/gemini-3.8-live`. | [OpenRouter key](https://openrouter.ai/settings/keys) with realtime access (alpha) |
@@ -243,6 +245,7 @@ In Opensky 0.7.0, open **Settings → Connection → Help me choose** for a reco
 <details>
 <summary>Signing in, changing models and tuning voice speed</summary>
 
+- **GitHub Copilot.** Install the standalone CLI separately, run `copilot` and sign in with `/login`. Restart Opensky, select **GitHub Copilot** directly in **Settings → Connection**, then **Refresh** and choose a listed model. Opensky does not detect Copilot during onboarding or switch providers on failure. If the CLI is missing, put `copilot` (`copilot.exe` on Windows) on the app’s PATH or set `COPILOT_CLI_PATH` to its absolute path before launch. If no model appears, update the CLI and check your account’s model access. Each request starts a fresh session; include the context you need.
 - **ChatGPT.** Select **Sign in** or run `codex login`. Opensky keeps Codex ready between requests. On supported models such as [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra), choosing **Fast** or **Ultrafast** also shortens the pause that ends a command from 360 to 260 ms. Both can use more of your allowance. If you pause mid-sentence, stick with **Use Codex settings**. A failed request never switches you to API billing.
 - **Gemini Live.** Use the mic to start sharing. **Stop** ends both streams. In text-only mode, Opensky sends images on demand. Replies appear as text in the bar.
 - **OpenAI Realtime.** Try [GPT-Realtime-2.1 mini](https://developers.openai.com/api/docs/models/gpt-realtime-2.1-mini) for short commands. Opensky uploads a screenshot when you start speaking and sends a fresh one if the screen has changed by the time you pause. Select a model or enter its ID. A saved choice overrides `OPENSKY_MODEL`.

@@ -1,4 +1,18 @@
 const korean = {
+  "Sign in with Copilot CLI, then refresh. GitHub Copilot receives prompts and screenshots. Voice uses local Whisper.":
+    "Copilot CLI에 로그인한 다음 새로 고침하세요. 프롬프트와 화면 캡처는 GitHub Copilot에 전송됩니다. 음성은 로컬 Whisper에서 처리합니다.",
+  "Install GitHub Copilot CLI and refresh Settings.":
+    "GitHub Copilot CLI를 설치하고 설정을 새로 고침하세요.",
+  "Sign in with GitHub Copilot CLI and refresh Settings.":
+    "GitHub Copilot CLI에 로그인하고 설정을 새로 고침하세요.",
+  "Select an available GitHub Copilot vision model in Settings.":
+    "설정에서 사용 가능한 GitHub Copilot 비전 모델을 선택하세요.",
+  "Could not start GitHub Copilot CLI. Update the CLI and try again.":
+    "GitHub Copilot CLI를 시작할 수 없습니다. CLI를 업데이트하고 다시 시도하세요.",
+  "GitHub Copilot request failed. Check your connection and plan limits.":
+    "GitHub Copilot 요청에 실패했습니다. 연결과 요금제 한도를 확인하세요.",
+  "GitHub Copilot could not isolate desktop actions.":
+    "GitHub Copilot 도구를 데스크톱 작업으로 제한할 수 없습니다.",
   "Try scroll, screenshot, open or label.":
     "scroll, screenshot, open 또는 label을 사용하세요.",
   "Paused · The target changed. Ask again.":
@@ -364,6 +378,20 @@ const korean = {
 };
 
 const simplifiedChinese = {
+  "Sign in with Copilot CLI, then refresh. GitHub Copilot receives prompts and screenshots. Voice uses local Whisper.":
+    "使用 Copilot CLI 登录后刷新。提示词和截图会发送给 GitHub Copilot。语音由本地 Whisper 处理。",
+  "Install GitHub Copilot CLI and refresh Settings.":
+    "请安装 GitHub Copilot CLI 并刷新设置。",
+  "Sign in with GitHub Copilot CLI and refresh Settings.":
+    "请使用 GitHub Copilot CLI 登录并刷新设置。",
+  "Select an available GitHub Copilot vision model in Settings.":
+    "请在设置中选择可用的 GitHub Copilot 视觉模型。",
+  "Could not start GitHub Copilot CLI. Update the CLI and try again.":
+    "无法启动 GitHub Copilot CLI。请更新 CLI 后重试。",
+  "GitHub Copilot request failed. Check your connection and plan limits.":
+    "GitHub Copilot 请求失败。请检查网络连接和套餐限额。",
+  "GitHub Copilot could not isolate desktop actions.":
+    "无法将 GitHub Copilot 工具限制为桌面操作。",
   "Try scroll, screenshot, open or label.":
     "请使用 scroll、screenshot、open 或 label。",
   "Paused · The target changed. Ask again.":
@@ -810,6 +838,20 @@ const simplifiedChinese = {
 };
 
 const traditionalChinese = {
+  "Sign in with Copilot CLI, then refresh. GitHub Copilot receives prompts and screenshots. Voice uses local Whisper.":
+    "使用 Copilot CLI 登入後重新整理。提示詞和螢幕截圖會傳送至 GitHub Copilot。語音由本機 Whisper 處理。",
+  "Install GitHub Copilot CLI and refresh Settings.":
+    "請安裝 GitHub Copilot CLI 並重新整理設定。",
+  "Sign in with GitHub Copilot CLI and refresh Settings.":
+    "請使用 GitHub Copilot CLI 登入並重新整理設定。",
+  "Select an available GitHub Copilot vision model in Settings.":
+    "請在設定中選擇可用的 GitHub Copilot 視覺模型。",
+  "Could not start GitHub Copilot CLI. Update the CLI and try again.":
+    "無法啟動 GitHub Copilot CLI。請更新 CLI 後再試。",
+  "GitHub Copilot request failed. Check your connection and plan limits.":
+    "GitHub Copilot 要求失敗。請檢查網路連線和方案限額。",
+  "GitHub Copilot could not isolate desktop actions.":
+    "無法將 GitHub Copilot 工具限制為桌面操作。",
   "Try scroll, screenshot, open or label.":
     "請使用 scroll、screenshot、open 或 label。",
   "Paused · The target changed. Ask again.":
