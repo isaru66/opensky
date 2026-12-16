@@ -96,7 +96,8 @@ ipcMain.handle("gatewayModels", (_, id) => ({
     { id: "google/gemini-4-neon-fast" },
     { id: "openai/gpt-5.4-mini" },
   ],
-  speech: id === "custom" || (id === "chatgpt" && whisperReady),
+  speech:
+    id === "custom" || (["chatgpt", "copilot"].includes(id) && whisperReady),
 }));
 ipcMain.removeHandler("localModels");
 ipcMain.removeHandler("localSetup");
@@ -370,6 +371,17 @@ app
       'chatWhisper() && canSpeak() && !$("autoListen").checked && !voice',
     );
     console.log("Setup recommendations, key isolation and consent passed");
+    await run('$("provider").value="copilot";loadProvider()');
+    await check(
+      'canSpeak() && $("api").hidden && $("chatVoice").hidden && !$("autoListen").checked',
+    );
+    assert.equal(await run("modelId()"), "google/vision");
+    whisperReady = false;
+    await run("loadProvider(false, false, true)");
+    await check(
+      '!canSpeak() && !$("save").disabled && !$("localPanel").hidden',
+    );
+    whisperReady = true;
     await run('$("provider").value="vercel";loadProvider()');
     assert(await run('$("chatVoice").hidden'));
     assert.equal(await run("modelId()"), "google/gemini-4-neon-fast");
